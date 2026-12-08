@@ -1,0 +1,7 @@
+pixels_per_degree: 128
+tile_degrees: 30
+overview_pixels_per_degree: 4
+contour_m: [1000]
+zone_thresholds_m: [-2000, 1000]
+min_zone_km2: 100
+sources: [mola, albedo]

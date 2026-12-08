@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.cache/
+build/
+*.lock
+*.aux.xml
+*.sbn
+*.sbx
+*.xml.lock
+.venv/
