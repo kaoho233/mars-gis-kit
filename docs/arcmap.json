@@ -1,0 +1,70 @@
+{
+  "layers": {
+    "albedo_x1e4.tif": {
+      "columns": 5, 
+      "crs": "Mars_Equidistant_Cylindrical", 
+      "radius_m": 3396190.0, 
+      "rows": 4
+    }, 
+    "contacts.shp": {
+      "crs": "Mars_Equidistant_Cylindrical", 
+      "features": 1, 
+      "geometry": "Polyline", 
+      "radius_m": 3396190.0
+    }, 
+    "contour200.shp": {
+      "crs": "Mars_Equidistant_Cylindrical", 
+      "features": 79, 
+      "geometry": "Polyline", 
+      "radius_m": 3396190.0
+    }, 
+    "contour50.shp": {
+      "crs": "Mars_Equidistant_Cylindrical", 
+      "features": 254, 
+      "geometry": "Polyline", 
+      "radius_m": 3396190.0
+    }, 
+    "ctx_dn.tif": {
+      "columns": 890, 
+      "crs": "Mars_Equidistant_Cylindrical", 
+      "radius_m": 3396190.0, 
+      "rows": 741
+    }, 
+    "elev_m.tif": {
+      "columns": 890, 
+      "crs": "Mars_Equidistant_Cylindrical", 
+      "radius_m": 3396190.0, 
+      "rows": 741
+    }, 
+    "hillshade.tif": {
+      "columns": 890, 
+      "crs": "Mars_Equidistant_Cylindrical", 
+      "radius_m": 3396190.0, 
+      "rows": 741
+    }, 
+    "structure.shp": {
+      "crs": "Mars_Equidistant_Cylindrical", 
+      "features": 0, 
+      "geometry": "Polyline", 
+      "radius_m": 3396190.0
+    }, 
+    "terrain_zones.shp": {
+      "crs": "Mars_Equidistant_Cylindrical", 
+      "features": 1, 
+      "geometry": "Polygon", 
+      "radius_m": 3396190.0
+    }, 
+    "units.shp": {
+      "crs": "Mars_Equidistant_Cylindrical", 
+      "features": 2, 
+      "geometry": "Polygon", 
+      "radius_m": 3396190.0
+    }
+  }, 
+  "rendered_layers": [
+    "ctx_dn.tif", 
+    "hillshade.tif", 
+    "contour200.shp"
+  ], 
+  "version": "10.8"
+}
