@@ -1,0 +1,1 @@
+PROJCS["Mars_Equidistant_Cylindrical",GEOGCS["GCS_Mars_Sphere",DATUM["D_Mars_Sphere",SPHEROID["Mars_Sphere",3396190,0]],PRIMEM["Reference_Meridian",0],UNIT["Degree",0.0174532925199433]],PROJECTION["Equidistant_Cylindrical"],PARAMETER["False_Easting",0],PARAMETER["False_Northing",0],PARAMETER["Central_Meridian",0],PARAMETER["Standard_Parallel_1",0],UNIT["Meter",1]]
