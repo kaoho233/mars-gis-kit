@@ -1,0 +1,9 @@
+Mars GIS Kit
+
+Global relief and terrain zones use NASA Mars Global Surveyor MOLA MEGDR, distributed by USGS Astrogeology.
+Landing-region elevation and contours use the Mars 2020 TRN HiRISE digital terrain model, produced by the USGS Astrogeology Science Center in support of NASA/JPL. Credit the USGS product authors, NASA/JPL and the HiRISE team.
+Jezero CTX imagery: NASA/JPL/MSSS/The Murray Lab. Global CTX Mosaic V01, tile E076_N16. The source permits free use for all purposes and requests credit to the instrument and mosaic teams.
+Geologic units, contacts and structures: Tanaka et al. (2014), Geologic map of Mars, USGS Scientific Investigations Map 3292, https://doi.org/10.3133/sim3292.
+Bolometric albedo: NASA Mars Global Surveyor TES team and USGS Astrogeology.
+See docs/data_sources.md for product pages and citation guidance.
+Code: MIT. Original derived data rights: CC0-1.0. Original documentation: CC BY 4.0.

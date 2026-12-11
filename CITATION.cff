@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite this software and the upstream products used in your map."
+title: "Mars GIS Kit"
+authors:
+  - name: "Mars GIS Kit contributors"
+version: 0.1.0
+date-released: 2026-12-08
+repository-code: "https://github.com/kaoho233/mars-gis-kit"
+license: MIT
+keywords: [Mars, GIS, Jezero, MOLA, ArcMap]

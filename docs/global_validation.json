@@ -1,0 +1,22 @@
+{
+  "cells_valid": 1036800,
+  "zone_area_km2": 144941857.186768,
+  "sphere_km2": 144941857.1868077,
+  "relative_area_error": 2.738920201750261e-13,
+  "checkpoints": {
+    "Olympus": {
+      "lon_e": 226.2,
+      "lat_n": 18.65,
+      "measured_m": 20012.0,
+      "reference_m": 21900,
+      "within_200m": false
+    },
+    "Hellas": {
+      "lon_e": 70.5,
+      "lat_n": -42.4,
+      "measured_m": -6035.0,
+      "reference_m": -7200,
+      "within_200m": false
+    }
+  }
+}
