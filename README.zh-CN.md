@@ -1,5 +1,13 @@
 # 火星 GIS 数据包
 
+## 赤迹 · 杰泽罗路径推演
+
+[打开在线应用](https://kaoho233.github.io/mars-gis-kit/)　[部署和复核](docs/deploy.md)　[演示与下载](https://github.com/kaoho233/mars-gis-kit/releases/tag/v0.2.0)
+
+在 40 米高程网格上设置起终点，对照距离优先与缓坡优先路线。切换坡度图，移动鼠标查看沿线剖面，或在 GeoScene 中对两条路线建立不同宽度的走廊并计算交并比。用于行星地貌教学，结果取决于 DEM 分辨率、坡角上限和代价函数。
+
+![赤迹应用界面](docs/images/atlas.png)
+
 这个项目提供两套可在 ArcMap 10.8 中使用的数据：一套是毅力号着陆区 Jezero 的区域图层，另一套是覆盖火星全球的 MOLA 地形分片。[下载 v0.1.0](https://github.com/kaoho233/mars-gis-kit/releases/tag/v0.1.0) · [English](README.md)
 
 ![Jezero 区域地形图](output/sample/jezero.png)
