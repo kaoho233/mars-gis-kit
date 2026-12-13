@@ -3,6 +3,7 @@ __pycache__/
 .cache/
 build/
 *.lock
+*.pyt.xml
 *.aux.xml
 *.sbn
 *.sbx

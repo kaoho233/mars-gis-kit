@@ -183,9 +183,7 @@ function solve() {
   cancelPick();stop();delete layerCache.mask;
   const limit=Number($("limit").value), weight=Number($("weight").value);
   $("limitText").textContent=limit+"°";$("weightText").textContent=weight;
-  const started=performance.now();
   paths=[0,weight].map(p=>m.route(...endpoints,limit,p));
-  $("timing").textContent=Math.round(performance.now()-started)+" ms";
   ["start","end"].forEach((key,j)=>$(key).querySelector("small").textContent=fmtPoint(endpoints[j]));
   $("options").replaceChildren();
   for(const [j,p] of paths.entries()) {
@@ -299,6 +297,42 @@ function dialog(title,html,wide=false) {
 }
 $("close").onclick=()=>$("info").close();
 $("info").onclose=()=>{if(window.clearScene) window.clearScene();};
+$("sweep").onclick=async()=>{
+  stop();cancelPick();
+  const weight=Number($("weight").value);
+  const caps=[...new Set([3,5,7,10,12,15,20,25,+$("limit").value])].sort((a,b)=>a-b);
+  dialog("坡角上限敏感性",`
+    <p>固定当前起终点和权重 ${weight}，逐组重算两条路径。点击上限可以在主地图复核。</p>
+    <div class="matrix"><table><thead><tr><th>上限</th><th>距离优先</th><th>缓坡优先</th><th>绕行增量</th><th>≥5° 路程减少</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="sweepNote" role="status">计算中…</p><button disabled id="sweepCsv">导出情景表 CSV</button>`);
+  const table=$("rows"), rows=["起点E,起点N,终点E,终点N,权重,上限deg,距离优先m,缓坡优先m,绕行增量m,陡坡减少m,可达"];
+  const feasible=[];
+  for(const cap of caps) {
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    if(!$("info").open||!table.isConnected) return;
+    const a=m.route(...endpoints,cap,0);
+    const b=a&&m.route(...endpoints,cap,weight);
+    const tr=table.insertRow();
+    const action=document.createElement("button");
+    action.textContent=cap+"°";
+    action.onclick=()=>{$("info").close();$("limit").value=cap;solve();};
+    tr.insertCell().append(action);
+    const record=[...endpoints.flatMap(m.lonlat),weight,cap];
+    if(!b) {
+      const cell=tr.insertCell();
+      cell.colSpan=4;cell.textContent="无连通路径";
+      rows.push([...record,"","","","","否"].join(","));
+      continue;
+    }
+    feasible.push(cap);
+    const extra=b.distance-a.distance,saved=a.exposure-b.exposure;
+    for(const value of [fmtKm(a.distance),fmtKm(b.distance),Math.round(extra)+" m",Math.round(saved)+" m"]) tr.insertCell().textContent=value;
+    rows.push([...record,a.distance,b.distance,extra,saved,"是"].join(","));
+  }
+  $("sweepNote").textContent=feasible.length?"本次测试中最低可达上限为 "+feasible[0]+"°。增量与减少量均以同一上限的距离优先方案为基准。":"本次测试均未连通，请在有效覆盖区内调整端点。";
+  $("sweepCsv").disabled=false;
+  $("sweepCsv").onclick=()=>save("jezero_scenarios.csv",new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+};
 $("about").onclick=()=>dialog("数据与方法",`
   <h3>哪些地方可以计算路线？</h3>
   <p>影像来自 CTX V01，采用地貌增强伪彩色。亮区为 USGS HiRISE 立体地形覆盖，40 m 网格，垂直基准为 MOLA areoid。地质单元来自 1:2000 万 SIM3292，其接触线只供区域解释。</p>
@@ -339,7 +373,12 @@ $("export").onclick=()=>{
     paths.forEach((p,j)=>{g.fillStyle=colors[j];g.fillText(names[j]+"　"+fmtKm(p.distance)+"　爬升 "+p.climb+" m　最大坡角 "+p.max.toFixed(1)+"°　≥5° 路段 "+Math.round(p.exposure)+" m",45,990+j*42);});
     g.fillStyle="#ddd";g.font="20px Microsoft YaHei";g.fillText("A  "+fmtPoint(endpoints[0])+"     B  "+fmtPoint(endpoints[1])+"     /     40 m 网格 · "+$("base").querySelector(".on").textContent+"底图",45,1085);
     g.fillText("CTX: NASA/JPL/MSSS/The Murray Lab     ·     HiRISE: USGS     ·     Mars EQC     /     教学模拟",45,1124);
-    c.toBlob(b=>save("jezero.png",b));
+    try {
+      c.toBlob(b=>save("jezero.png",b));
+    } catch(err) {
+      if(err.name!=="SecurityError") throw err;
+      $("png").textContent="浏览器限制本地图片导出，请通过 start.cmd 或在线版出图";
+    }
   };
 };
 $("geo").onclick=()=>{

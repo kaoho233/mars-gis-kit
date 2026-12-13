@@ -9,6 +9,17 @@ for(const [a,b,c,d] of [[552,352,363,237],[580,375,388,284],[531,386,337,255],[4
   const paths=[0,5].map(p=>model.route(start,end,12,p));
   assert(paths.every(Boolean));
   assert(paths[0].distance <= paths[1].distance+.001);
+  if(a===552) {
+    const expected=JSON.parse(fs.readFileSync(__dirname+"/../docs/examples/jezero_routes.json","utf8"));
+    paths.forEach((route,j)=>{
+      const actual=route.profile.map(p=>{
+        const [x,y]=model.xy(p.id);
+        return [terrain.west+x*terrain.cell,terrain.north-y*terrain.cell];
+      });
+      assert.deepEqual(actual,expected.features[j].geometry.paths[0]);
+      assert(Math.abs(route.distance-expected.features[j].attributes.dist_m)<1e-5);
+    });
+  }
   for(const path of paths) {
     assert(path.max<=12);
     assert.equal(path.profile[0].id,start);
