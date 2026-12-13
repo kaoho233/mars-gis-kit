@@ -17,6 +17,9 @@ function loadSdk() {
       "geoscene/layers/MapImageLayer"
     ],(...modules)=>resolve(modules),reject);
     document.head.append(css,script);
+  }).catch(error=>{
+    sdkPromise=undefined;
+    throw error;
   });
   return sdkPromise;
 }
@@ -27,7 +30,7 @@ async function openScene(model,routes,data,status,container) {
   },18000);
   window.clearScene=()=>{
     closed=true;clearTimeout(alarm);
-    if(view) view.destroy();
+    if(view) {view.destroy();view=null;}
   };
   try {
     const [Map,MapView,GraphicsLayer,Graphic,Polyline,SR,Extent,engine,MediaLayer,
@@ -52,39 +55,42 @@ async function openScene(model,routes,data,status,container) {
     }
     layers.push(overlays);
     const map=new Map({layers});
-    view=new MapView({map,container,spatialReference,extent:geometry[0].extent.union(geometry[1].extent).expand(1.65),
+    const bounds=geometry[0].extent.union(geometry[1].extent);
+    const frame=new Extent({xmin:bounds.xmin-540,ymin:bounds.ymin-540,
+      xmax:bounds.xmax+540,ymax:bounds.ymax+540,spatialReference});
+    view=new MapView({map,container,spatialReference,extent:frame.expand(1.25),
                       constraints:{snapToZoom:false,rotationEnabled:false}});
     await view.when();
     if(closed) return;
     await photoLayer.load();
+    if(closed) return;
     if(server) await server.load();
     if(closed) return;
     clearTimeout(alarm);
     const control=document.getElementById("radius");
     const update=()=>{
-    overlays.removeAll();
-    const radius=Number(control.value);
-    const areas=geometry.map(g=>engine.buffer(g,radius,"meters"));
-    const common=engine.intersect(areas[0],areas[1]);
-    if(!common) throw new Error("走廊交集计算失败");
-    const intersection=Math.abs(engine.planarArea(common,"square-meters"));
-    const union=Math.abs(engine.planarArea(engine.union(areas),"square-meters"));
-    for(const [j,geom] of geometry.entries()) {
-      const color=["#ffe2a0","#69f4e3"][j];
-      overlays.add(new Graphic({geometry:areas[j],symbol:{type:"simple-fill",color:color+"55",outline:null}}));
-      overlays.add(new Graphic({geometry:geom,symbol:{type:"simple-line",color,width:2.5}}));
-    }
-    overlays.add(new Graphic({geometry:common,symbol:{type:"simple-fill",color:[248,248,255,.44],outline:null}}));
-    status.textContent="两条路线各向外缓冲 "+radius+" 投影米，走廊交并比 "+(100*intersection/union).toFixed(1)+
-      "%，共用面积 "+(intersection/1e6).toFixed(2)+" km²。按投影平面计算。"+(server?"已连接 GeoScene Server。":"已加载本地 CTX。");
+      overlays.removeAll();
+      const radius=Number(control.value);
+      const areas=geometry.map(g=>engine.buffer(g,radius,"meters"));
+      const common=engine.intersect(areas[0],areas[1]);
+      if(!common) throw new Error("走廊交集计算失败");
+      const intersection=Math.abs(engine.planarArea(common,"square-meters"));
+      const union=Math.abs(engine.planarArea(engine.union(areas),"square-meters"));
+      for(const [j,geom] of geometry.entries()) {
+        const color=["#ffe2a0","#69f4e3"][j];
+        overlays.add(new Graphic({geometry:areas[j],symbol:{type:"simple-fill",color:color+"55",outline:null}}));
+        overlays.add(new Graphic({geometry:geom,symbol:{type:"simple-line",color,width:2.5}}));
+      }
+      overlays.add(new Graphic({geometry:common,symbol:{type:"simple-fill",color:[248,248,255,.44],outline:null}}));
+      status.textContent="两条路线各向外缓冲 "+radius+" 投影米，走廊交并比 "+(100*intersection/union).toFixed(1)+
+        "%，共用面积 "+(intersection/1e6).toFixed(2)+" km²。按投影平面计算。"+(server?"已连接 GeoScene Server。":"已加载本地 CTX。");
     };
     control.onchange=update;
     update();
   } catch(error) {
     clearTimeout(alarm);
     if(closed) return;
-    status.textContent="GeoScene 图层或分析加载失败。请检查服务地址、网络和 WebGL 支持。离线推演仍可用。";
+    status.textContent="GeoScene 图层或分析加载失败。可切换“离线估算”，或检查服务地址、网络和 WebGL 支持。";
     console.error(error);
-    sdkPromise=undefined;
   }
 }

@@ -2,9 +2,13 @@
 
 ## 赤迹 · 杰泽罗路径推演
 
-[打开在线应用](https://kaoho233.github.io/mars-gis-kit/)　[部署和复核](docs/deploy.md)　[演示与下载](https://github.com/kaoho233/mars-gis-kit/releases/tag/v0.2.0)
+[打开在线应用](https://kaoho233.github.io/mars-gis-kit/)　[部署和复核](docs/deploy.md)　[演示与下载](https://github.com/kaoho233/mars-gis-kit/releases/tag/v0.3.0)
 
 在 40 米高程网格上设置起终点，对照距离优先与缓坡优先路线。切换坡度图，移动鼠标查看沿线剖面，或在 GeoScene 中对两条路线建立不同宽度的走廊并计算交并比。用于行星地貌教学，结果取决于 DEM 分辨率、坡角上限和代价函数。
+
+**课堂实验**　[打开 7° 情景](https://kaoho233.github.io/mars-gis-kit/#j1=313832,211293,7,5,1,0,1,300,1000)，点击“坡角敏感性”。如果绕行不超过 300 米且坡角达到 5° 的路段至少减少 1,000 米，哪些上限下的缓坡候选方案能达标？改动两项条件后，可用“分享实验”让同学独立复算。
+
+断网演示可直接打开发布包的 `Chiji.html`。也可以在项目根目录运行 `python scripts/standalone.py` 构建。离线走廊面积使用扫描线估算，联网时可在“走廊分析”中切换到 GeoScene 复核。导出对照图同时保留当前地图、两条剖面、坐标和指标。
 
 ![赤迹应用界面](docs/images/atlas.png)
 

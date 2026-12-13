@@ -3,7 +3,7 @@ message: "Cite this software and the upstream products used in your map."
 title: "Mars GIS Kit"
 authors:
   - name: "Mars GIS Kit contributors"
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-13
 repository-code: "https://github.com/kaoho233/mars-gis-kit"
 license: MIT

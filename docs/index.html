@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>赤迹 · 杰泽罗火星地形与路径分析</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23ef874f'/%3E%3Cellipse cx='20' cy='20' rx='21' ry='6' transform='rotate(-26 20 20)' fill='none' stroke='%23ffe2bb' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="atlas/style.css">
 </head>
 <body>
@@ -11,9 +11,10 @@
   <div class="planet" aria-hidden="true"></div><h1>赤迹</h1><span class="en">MARS ATLAS</span>
   <div class="divider"></div><span class="title">火星地形与路径分析</span>
   <div class="spacer"></div>
-  <button id="geo">GeoScene 联动</button>
-  <button id="about">数据与方法</button>
-  <button id="export" class="primary">导出成果 ↓</button>
+  <button id="geo" title="GeoScene 联动或离线走廊估算"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/></svg>走廊分析</button>
+  <button id="about" aria-label="数据与方法"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg><span>数据与方法</span></button>
+  <button id="share" aria-label="分享实验"><svg viewBox="0 0 24 24"><path d="M9 15l6-6M8 10l-3 3a4.2 4.2 0 0 0 6 6l3-3m-4-8 3-3a4.2 4.2 0 0 1 6 6l-3 3"/></svg><span>分享实验</span></button>
+  <button id="export" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出成果</button>
 </header>
 <main>
   <section id="map" aria-label="杰泽罗陨石坑西部地图">
@@ -22,7 +23,7 @@
       <div class="mapTitle"><span class="eyebrow">MARS &nbsp; / &nbsp; JEZERO</span><h2>杰泽罗陨石坑</h2></div>
       <div class="maptools">
         <div class="tabs" id="base"><button class="on" data-mode="image">影像</button><button data-mode="elev">高程</button><button data-mode="slope">坡度</button></div>
-        <button id="layers">叠加图层 ▾</button>
+        <button id="layers" aria-expanded="false" aria-controls="checks">叠加图层 ▾</button>
         <div id="checks" hidden>
           <label><input type="checkbox" id="footprint" checked>HiRISE 有效范围</label>
           <label><input type="checkbox" id="lines">50 m 等高线</label>
@@ -37,8 +38,8 @@
     <div id="hint" role="status" hidden></div>
     <div id="readout"><span></span><span id="scale"></span></div>
     <div id="chart">
-      <div class="row"><h3>沿线高程</h3><span id="profileName"></span><span class="spacer"></span><span id="probe">移动光标查看沿线读数</span><button id="fold" aria-label="收起或展开剖面">⌄</button></div>
-      <canvas id="profile"></canvas>
+      <div class="row"><h3>沿线高程</h3><span id="profileName"></span><button id="peak" title="定位选中路线最陡的行进路段">定位最陡段</button><span class="spacer"></span><span id="probe">沿剖面移动查看读数</span><button id="fold" aria-label="收起或展开剖面">⌄</button></div>
+      <canvas id="profile" tabindex="0" role="slider" aria-label="沿线剖面，用左右键逐点查看" aria-valuemin="0"></canvas>
     </div>
     <div id="source">CTX · NASA/JPL/MSSS/The Murray Lab　 /　HiRISE · USGS　 /　40 m 分析网格</div>
   </section>
@@ -52,17 +53,19 @@
       <button id="end"><b>B</b><span>终点<small></small></span><em>重选</em></button>
     </div>
     <div class="row"><label for="limit">最大行进坡角</label><output id="limitText"></output></div>
-    <input type="range" id="limit" min="3" max="25" value="12">
+    <input type="range" id="limit" min="0" max="25" value="12">
     <div class="row"><label for="weight">缓坡偏好权重</label><output id="weightText"></output></div>
     <input type="range" id="weight" min="1" max="12" value="5">
     <hr>
     <div class="row"><h3>双方案对照</h3><span class="spacer"></span><button id="sweep">坡角敏感性 ↗</button></div>
     <div id="options"></div>
     <div id="insight" aria-live="polite"></div>
+    <button hidden id="recover"></button>
     <button id="play" class="primary">▷　沿线回放</button>
     <p class="note">仅用于地形教学推演。40 米格网无法分辨车轮尺度障碍，空白高程区禁止通行。</p>
   </aside>
 </main>
-<dialog id="info"><div class="row"><h2 id="dialogTitle"></h2><span class="spacer"></span><button id="close">关闭 ×</button></div><div id="body"></div></dialog>
-<script src="atlas/grid.js"></script><script src="atlas/route.js"></script><script src="atlas/config.js"></script><script src="atlas/geoscene.js"></script><script src="atlas/app.js"></script>
+<dialog id="info" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><span class="spacer"></span><button id="close">关闭 ×</button></div><div id="body"></div></dialog>
+<script src="atlas/grid.js"></script><script src="atlas/route.js"></script><script src="atlas/config.js"></script><script src="atlas/geoscene.js"></script>
+<script src="atlas/experiment.js"></script><script src="atlas/poster.js"></script><script src="atlas/corridor.js"></script><script src="atlas/app.js"></script>
 </body></html>

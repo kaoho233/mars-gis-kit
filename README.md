@@ -2,6 +2,8 @@
 
 **Chiji — Jezero traverse lab** runs two A* searches on the measured elevation grid. Pick endpoints, compare slope exposure, inspect a linked terrain profile and use GeoScene to measure corridor overlap. This is a terrain teaching model. [Launch the app](https://kaoho233.github.io/mars-gis-kit/) · [Deployment](docs/deploy.md) · [中文说明](README.zh-CN.md)
 
+[Download the offline lab and materials](https://github.com/kaoho233/mars-gis-kit/releases/tag/v0.3.0) or run `python scripts/standalone.py` to build `Chiji.html` locally. [Open the 7° experiment](https://kaoho233.github.io/mars-gis-kit/#j1=313832,211293,7,5,1,0,1,300,1000) and compare the minimum feasible slope cap with eight scenarios. Shared links reproduce grid endpoints, weights, layers and decision criteria. Offline corridor estimates can be compared with GeoScene at the same buffer radius.
+
 ![Jezero traverse lab](docs/images/atlas.png)
 
 Explore the Perseverance landing region in ArcMap 10.8 or assemble a global topographic map from 72 MOLA tiles. The repository includes the ready-to-open Jezero layers, source checksums and the Python pipeline. [中文说明](README.zh-CN.md) · [Download GIS packages](https://github.com/kaoho233/mars-gis-kit/releases/tag/v0.1.0)

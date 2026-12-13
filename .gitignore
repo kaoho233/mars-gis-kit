@@ -9,3 +9,4 @@ build/
 *.sbx
 *.xml.lock
 .venv/
+/Chiji.html
