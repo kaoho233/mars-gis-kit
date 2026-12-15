@@ -12,6 +12,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: make test
       - run: node tests/test_route.cjs
+      - run: node tests/test_frontier.cjs
       - run: node tests/test_experiment.cjs
       - run: node tests/test_corridor.cjs
       - run: python scripts/standalone.py

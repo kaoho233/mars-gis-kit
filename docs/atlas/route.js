@@ -114,6 +114,6 @@ function makeModel(data) {
     }
     return null;
   }
-  return {z,w,h,slope,valid,xy,index,lonlat,route,minimumLimit,cos,length};
+  return {z,w,h,slope,valid,xy,index,lonlat,route,minimumLimit,cos,length,metrics};
 }
 if(typeof module!=="undefined") module.exports=makeModel;

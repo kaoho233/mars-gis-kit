@@ -8,6 +8,16 @@ Run `node tests/test_route.cjs` and `python tests/verify_optimum.py`. The first 
 
 ArcMap 10.8 converted the two exported polylines using Traverse.pyt and returned both expected distance attributes. GeoScene Web API returned corridor intersection-over-union values of 15.7% at 100 projected metres and 32.6% at 250 projected metres. A licensed GeoScene Server deployment remains to be verified.
 
+## Budget-constrained traversal and terrain
+
+At a fixed cap, minimize the horizontal length of edges with absolute along-track grade ≥5°, subject to total horizontal distance no greater than the distance optimum plus the allowance. Reverse Dijkstra gives lower bounds for distance and exposure. On routes over 10 km a weighted reverse search also bounds the remaining exposure under the residual distance budget. A prefix can be discarded when a settled prefix at the same cell has both no more exposure and no greater distance. The search limits generated labels to approximately 900,000 and flags unfinished searches. The distance feasibility tolerance is 10⁻⁷ m. Results are specific to the discrete grid.
+
+Run `node tests/test_frontier.cjs` for 256 comparisons against exhaustive simple paths on small grids, all three presets, terrain coordinates and void checks. At the default endpoints and 12° cap, increasing the allowance from 0 to 100, 200, 300 and 500 m gives 1,447.38, 241.26, 168.94, 80 and 0 m of exposure respectively. A modelled 0 m does not imply that there are no physical obstacles.
+
+ArcGIS Desktop 10.8 imported [the three-route export](examples/jezero_three.json) with the Mars EQC projection, including the 9,442.965 m budget route and 300 m allowance. The local installation reported an unavailable code page 936 conversion table. All attributes in the sample are numeric and were verified by reading back the rows.
+
+The WebGL 2 mesh uses pixel centres and a four-corner validity test. Vertical exaggeration and camera perspective affect rendering only. Projected route overlays remain visible across occlusions. With no graphics context the lab switches to a plan view.
+
 ## Minimum feasible slope and offline corridors
 
 The minimax search assigns a path the maximum edge grade on that path. Extending the path cannot decrease its cost. The first settled goal therefore gives the smallest possible cap on the same grid. Independent breadth-first reachability tests check both sides of the cap for six endpoint pairs. The three presets in menu order require approximately 2.077405°, 5.710593° and 8.258204°, respectively. These are properties of the discretized model.

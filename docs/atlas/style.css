@@ -139,3 +139,63 @@ input:focus-visible,#profile:focus-visible{outline:2px solid var(--cool);outline
 #map.blocked #hint{width:max-content}
 #map.blocked #profileName{display:block}
 #map.blocked #chart{min-height:44px;display:flex;align-items:center}
+.labLaunch{display:flex;gap:8px;margin-bottom:9px}
+.labLaunch button{display:flex;flex:1;gap:8px;align-items:center;justify-content:center;border:1px solid #46606a;padding:9px 4px;color:#a8ece7}
+.labLaunch button:first-child{color:#221914;background:#ffad71;border-color:#ffad71;font-weight:600}
+.labLaunch button:hover{filter:brightness(1.12)}
+.labLaunch svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-width:1.8}
+#info.lab{width:min(1320px,97vw);padding:15px 20px;background:#111a22}
+.labTop,#plans,#allowance,#flightBar,#terrainControls{display:flex;align-items:center;gap:9px}
+.labTop{justify-content:space-between;margin-top:9px}
+#body .labTop button,#body #flightBar button,#body #mount button{width:auto;margin:0;font-size:13px;padding:6px 12px;white-space:nowrap;line-height:1.6}
+#body #plans button{text-align:left;font-size:14px;padding:7px 14px}
+#plans b{color:var(--ink);font-weight:600}
+#plans small{display:block;color:#c6d5df;font-size:12px}
+#body #plans button[aria-pressed=true]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,#131b22)}
+#allowance{white-space:nowrap;font-size:13px}
+#body #extra{width:82px;padding:8px 6px;text-align:right}
+#body #compute,#body #fly{background:#ffad71;color:#261b11;font-weight:bold;border-color:#ffad71}
+#labMsg{font-size:13px;padding:8px 0 10px;color:#c4d1dc}
+#mount{height:clamp(310px,calc(100dvh - 301px),715px);position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 18%,#364451,#17232d 68%);border-radius:10px}
+#mount canvas{position:absolute;inset:0;width:100%;height:100%}
+#track{cursor:grab;touch-action:none}
+#track:active{cursor:grabbing}
+#terrainControls,#rangeControls,#flightStats{position:absolute;background:#111922e8;border-radius:8px;color:white;border:1px solid #ffffff24;font-size:13px;padding:4px}
+#terrainControls{top:14px;left:14px;gap:2px}
+#body #mount button{border:0;padding:6px 10px}
+#body #mount button[aria-pressed=true]{color:#ffbe8d;background:#ffffff1c}
+#terrainControls label{padding:0 5px;border-left:1px solid #525f66}
+#factor{margin:0 0 0 6px;padding:4px;width:auto}
+#rangeControls{top:14px;right:14px}
+#body #rangeControls button{font:18px Arial}
+#flightStats{bottom:14px;left:14px;padding:7px 12px;font-variant-numeric:tabular-nums;border-left-width:3px;pointer-events:none}
+#flightBar{margin-top:11px}
+#station{flex:1;min-width:35px;accent-color:#74e9e0;margin:0 8px}
+#labCredit{color:#9faeb8;font-size:12px;margin-top:9px}
+@media(max-width:1000px){
+ .labTop{flex-wrap:wrap}#plans{width:100%}#allowance{margin-left:auto}
+ #mount{height:max(320px,calc(100dvh - 380px))}
+}
+@media(max-width:650px){
+ #info.lab{padding:10px;width:98vw;max-width:98vw}
+ #plans{gap:4px}
+ #body #plans button{white-space:normal;flex:1;padding:5px;font-size:12px;line-height:1.5}
+ #plans small{font-size:11px}
+ #terrainControls{left:5px;top:5px;font-size:11px}
+ #rangeControls{right:7px;top:65px}
+ #body #mount button{padding:6px;font-size:12px}
+ #flightBar{flex-wrap:wrap;gap:5px}
+ #body #flightBar button{padding:6px;font-size:12px}
+ #station{order:-1;flex-basis:100%;height:20px;margin:0}
+ #flightStats{font-size:11px;left:6px;bottom:8px;padding:4px 6px}
+ #mount{height:40dvh;min-height:267px}
+ #labMsg{font-size:12px}
+ #factor{padding:3px 0;margin:0}
+}
+#plans span{margin-left:12px;white-space:nowrap}
+#elevationBar{flex:1;min-width:50px;position:relative;height:40px;background:#ffffff06;border-radius:6px}
+#flightProfile,#station{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#station{opacity:0;cursor:crosshair}
+#elevationBar:focus-within{outline:1px solid var(--cool)}
+@media(max-width:720px){#plans span{display:block;margin:0}#elevationBar{order:-1;flex-basis:100%}#flightBar{flex-wrap:wrap;gap:5px}}
+@media(max-width:380px){#body #flightBar button{font-size:11px;padding:4px}#plans small{font-size:10px}}

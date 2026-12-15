@@ -2,9 +2,21 @@
 
 ## 赤迹 · 杰泽罗路径推演
 
-[打开在线应用](https://kaoho233.github.io/mars-gis-kit/)　[部署和复核](docs/deploy.md)　[演示与下载](https://github.com/kaoho233/mars-gis-kit/releases/tag/v0.3.0)
+[打开在线应用](https://kaoho233.github.io/mars-gis-kit/)　[部署和复核](docs/deploy.md)　[演示与下载](https://github.com/kaoho233/mars-gis-kit/releases/tag/v0.4.0)
 
 在 40 米高程网格上设置起终点，对照距离优先与缓坡优先路线。切换坡度图，移动鼠标查看沿线剖面，或在 GeoScene 中对两条路线建立不同宽度的走廊并计算交并比。用于行星地貌教学，结果取决于 DEM 分辨率、坡角上限和代价函数。
+
+[进入三维漫游](https://kaoho233.github.io/mars-gis-kit/?view=terrain)　[复算 300 米绕行预算](https://kaoho233.github.io/mars-gis-kit/?view=budget)
+
+在相同的 12° 上限下，三种目标会产生不同路线。预算方案把坡角达到 5° 的路程压缩到 80 米，最大行进坡角却高于缓坡方案。三种目标分别适合讨论距离、坡度惩罚和陡段累计长度。
+
+| 方案 | 水平距离 | ≥5° 路程 | 最大行进坡角 | 爬升 |
+|---|---:|---:|---:|---:|
+| 距离优先 | 9,146 m | 1,447 m | 11.9° | 291 m |
+| 缓坡优先，权重 5 | 9,420 m | 173 m | 7.1° | 203 m |
+| 预算选线，最多绕行 300 m | 9,443 m | 80 m | 11.3° | 230 m |
+
+![真实高程网格上的三种方案](docs/images/relief.jpg)
 
 **课堂实验**　[打开 7° 情景](https://kaoho233.github.io/mars-gis-kit/#j1=313832,211293,7,5,1,0,1,300,1000)，点击“坡角敏感性”。如果绕行不超过 300 米且坡角达到 5° 的路段至少减少 1,000 米，哪些上限下的缓坡候选方案能达标？改动两项条件后，可用“分享实验”让同学独立复算。
 

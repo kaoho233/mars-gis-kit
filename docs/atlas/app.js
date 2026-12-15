@@ -238,7 +238,7 @@ function solve() {
     btn.onclick=()=>choose(j);$("options").append(btn);
   }
   const [a,b]=paths;
-  for(const id of ["play","export","geo","peak"]) $(id).disabled=!a;
+  for(const id of ["play","export","geo","peak","terrain3d","optimise"]) $(id).disabled=!a;
   $("recover").hidden=true;
   if(!a) {
     const value=minimum();
@@ -410,6 +410,8 @@ $("play").onclick=()=>{
   }
   anim=requestAnimationFrame(frame);
 };
+$("terrain3d").onclick=()=>openLab();
+$("optimise").onclick=()=>openLab(true);
 function dialog(title,html,wide=false) {
   if(timer) solve();
   stop();cancelPick();
@@ -505,11 +507,31 @@ $("about").onclick=()=>dialog("数据与方法",`
   <p>行进坡角取相邻像元高差绝对值与水平距离的反正切。坡度图与红色超限坡面使用东西、南北中心差分描述地表最陡方向，沿等高线行进可穿过陡坡面。≥5° 指达到该行进坡角的水平路程。整数米高程会使微小起伏量化。</p>
   <h3>最低通行坡角怎样计算？</h3>
   <p>在同一张网格上，每条候选路线的最大行进坡角就是它需要的上限。取所有可达路线中最小的上限，用未取整的坡角判断连通性。最低上限与缓坡偏好权重无关。</p>
+  <h3>预算选线与缓坡优先有何区别？</h3>
+  <p>预算选线固定坡角上限，以最短路加允许绕行量作为总距离上限，在可行路径中最小化行进坡角达到 5° 的路程。它可能经过少数更陡的路段。预算选线独立重算，坡角敏感性表仍比较原来的两条候选路线。</p>
   <p>地质单元　${terrain.units.map(u=>u[0]+" "+u[1]).join(" / ")}</p>
   <p><a href="https://github.com/kaoho233/mars-gis-kit" target="_blank" rel="noopener">来源、复现步骤与验证记录 ↗</a></p>`);
 function save(name,blob) {
   const url=URL.createObjectURL(blob), a=document.createElement("a");
   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function exportRoutes(routes,allowance=null){
+  const spatialReference={wkt:terrain.wkt};
+  const keys=["mode_id","dist_m","gain_m","peak_deg","steep_m","limit_deg","weight"];
+  if(routes.length===3) keys.push("budget_m");
+  const fields=keys.map(name=>({name,alias:name,type:"esriFieldTypeDouble"}));
+  const features=routes.map((p,j)=>{
+    const attributes={mode_id:j,dist_m:p.distance,gain_m:p.climb,peak_deg:p.max,
+      steep_m:p.exposure,limit_deg:+$("limit").value,weight:j===1?+$("weight").value:0};
+    if(routes.length===3) attributes.budget_m=j===2?allowance:-1;
+    const line=p.profile.map(v=>{
+      const [x,y]=m.xy(v.id);
+      return [terrain.west+x*terrain.cell,terrain.north-y*terrain.cell];
+    });
+    return {attributes,geometry:{paths:[line],spatialReference}};
+  });
+  const content=JSON.stringify({geometryType:"esriGeometryPolyline",spatialReference,fields,features});
+  save(routes.length===3?"jezero_three.json":"jezero_routes.json",new Blob([content],{type:"application/json"}));
 }
 $("export").onclick=()=>{
   stop();
@@ -519,12 +541,7 @@ $("export").onclick=()=>{
     paths.forEach((p,j)=>p.profile.forEach(v=>rows.push([names[j],...m.lonlat(v.id),v.distance.toFixed(3),v.elevation,v.grade.toFixed(3),$("limit").value,j?$("weight").value:0].join(","))));
     save("jezero_profile.csv",new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));
   };
-  $("gis").onclick=()=>{
-    const spatialReference={wkt:terrain.wkt};
-    const fields=["mode_id","dist_m","gain_m","peak_deg","steep_m","limit_deg","weight"].map(name=>({name,alias:name,type:"esriFieldTypeDouble"}));
-    const features=paths.map((p,j)=>({attributes:{mode_id:j,dist_m:p.distance,gain_m:p.climb,peak_deg:p.max,steep_m:p.exposure,limit_deg:+$("limit").value,weight:j?+$("weight").value:0},geometry:{paths:[p.profile.map(v=>{const [x,y]=m.xy(v.id);return [terrain.west+x*terrain.cell,terrain.north-y*terrain.cell];})],spatialReference}}));
-    save("jezero_routes.json",new Blob([JSON.stringify({geometryType:"esriGeometryPolyline",spatialReference,fields,features})],{type:"application/json"}));
-  };
+  $("gis").onclick=()=>exportRoutes(paths);
   $("png").onclick=async()=>{
     const button=$("png");
     button.disabled=true;button.textContent="正在生成对照图…";
@@ -612,4 +629,6 @@ function fromLink(){
 window.addEventListener("hashchange",fromLink);
 photo.onload=render;photo.src="atlas/jezero.jpg";
 fromLink();
+const initialView=new URLSearchParams(location.search).get("view");
+if(paths[0]&&["terrain","budget"].includes(initialView)) openLab(initialView==="budget");
 new ResizeObserver(locate).observe(canvas);

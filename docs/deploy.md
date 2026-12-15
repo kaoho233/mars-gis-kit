@@ -2,7 +2,7 @@
 
 ## 课堂演示
 
-[打开在线演示](https://kaoho233.github.io/mars-gis-kit/) 或双击 [v0.3.0 发布包](https://github.com/kaoho233/mars-gis-kit/releases/tag/v0.3.0) 内的 Chiji.html。单文件版已嵌入影像和计算程序，断网可以选点、求解、分析走廊和导出 2240 × 1600 的 PNG、CSV 和 Esri JSON。在仓库根目录执行 `python scripts/standalone.py` 即可用 Python 标准库重建此文件。修改源文件后须重新生成。直接从本机文件打开 docs/index.html 时，部分浏览器限制图片出图。
+[打开在线演示](https://kaoho233.github.io/mars-gis-kit/) 或双击 [v0.4.0 发布包](https://github.com/kaoho233/mars-gis-kit/releases/tag/v0.4.0) 内的 Chiji.html。单文件版已嵌入影像和计算程序，断网可以选点、求解、分析走廊和导出 2240 × 1600 的 PNG、CSV 和 Esri JSON。在仓库根目录执行 `python scripts/standalone.py` 即可用 Python 标准库重建此文件。修改源文件后须重新生成。直接从本机文件打开 docs/index.html 时，部分浏览器限制图片出图。
 
 在仓库根目录使用 Python 3.12 启动本机演示，或在解压的应用目录运行 start.cmd。浏览器访问 http://127.0.0.1:8842/ 。
 
@@ -11,6 +11,14 @@ python -m http.server 8842 --bind 127.0.0.1 --directory docs
 ```
 
 推荐 Edge 或 Chrome 当前桌面版、1440 × 900 显示区域、开启 WebGL。GeoScene 联动需加载 js.geoscene.cn 的 SDK 4.33。运行纯前端分析时无须安装桌面 GIS。全站静态文件位于 docs。
+
+## 三维漫游与预算选线
+
+在双路线可达时，点“三维漫游”查看当前路线。水平面使用 Mars EQC 投影米，网格顶点取 40 米 DEM 的像元中心。四角都有高程的格子才绘制两个三角形。暗色空白表示没有三维网格。路线画在独立的投影层，保持可见，不能用来判断遮挡。高程放大只改变显示，设为 1× 可查看投影平面等比例视图。鼠标或手指拖动旋转，滚轮和加减键缩放，点击剖面定位，沿线漫游可暂停。没有 WebGL 2 时使用二维俯视图。
+
+点“预算选线”或打开 [默认预算实验](https://kaoho233.github.io/mars-gis-kit/?view=budget)。系统用当前端点、坡角上限及允许绕行距离求第三条路线。与“坡角敏感性”共享预算值，但后者仍只比较原来两条候选线。复制实验参数后，接收者可点击“预算选线”重算。若达到搜索上限，将提示结果未确认，不展示为最优解。
+
+在三维面板中，CSV 保存当前选中的路线，PNG 保存当前视角，Esri JSON 包含当前所有方案。用 scripts/Traverse.pyt 导入 jezero_three.json。mode_id 为 2 的要素是预算方案，budget_m 为允许绕行米数，其他路线的 budget_m 为 −1，表示不适用。双方案导出格式保持兼容。
 
 ## 参赛环境
 
